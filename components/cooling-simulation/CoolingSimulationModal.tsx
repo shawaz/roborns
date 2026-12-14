@@ -96,9 +96,9 @@ export function CoolingSimulationModal() {
               </div>
 
               <div style={{ borderTop: "1px solid var(--card-border)", paddingTop: "1.25rem", display: "grid", gap: "0.85rem" }}>
-                <Readout label="Facility draw (PUE 1.028)" value={`${fmt(sim.facilityDrawKw)} kW`} />
+                <Readout label="Facility draw (target PUE ~1.15, illustrative)" value={`${fmt(sim.facilityDrawKw)} kW`} />
                 <Readout label="Seawater cooling flow" value={`${fmt(sim.seawaterFlowLPerH)} L/h`} />
-                <Readout label="Coolant exit temperature" value={`${sim.coolantExitTempC}°C`} />
+                <Readout label="Coolant" value="Warm water (temperature not fixed)" />
                 <Readout label="Waste heat captured" value={`${fmt(sim.wasteHeatKw)} kW`} />
                 <Readout
                   label="Freshwater output"

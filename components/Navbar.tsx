@@ -1,155 +1,146 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
-import { usePathname } from "next/navigation";
-import { Sun, Moon, X, Menu } from "lucide-react";
 import Image from "next/image";
-import lightLogo from '../public/logo.png';
-import darkLogo from '../public/logo-dark.png';
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
+import { Menu, Moon, Sun, X } from "lucide-react";
+import lightLogo from "../public/logo.png";
+import darkLogo from "../public/logo-dark.png";
 
 const MAIN_LINKS = [
+  { href: "/technology", label: "Technology" },
   { href: "/server", label: "Compute" },
   { href: "/water", label: "Water" },
-  { href: "/mineral", label: "Mineral" },
+  { href: "/mineral", label: "Minerals" },
+  { href: "/about", label: "About" },
 ];
 
-const FOOTER_LINKS = [
-  { href: "/legal", label: "Legal" },
-  { href: "/career", label: "Career" },
+const MORE_LINKS = [
+  { href: "/roadmap", label: "Roadmap" },
+  { href: "/team", label: "Team" },
+  { href: "/career", label: "Careers" },
   { href: "/news", label: "News" },
   { href: "/help", label: "Help" },
+  { href: "/legal", label: "Legal" },
 ];
 
+function subscribeTheme(onStoreChange: () => void) {
+  window.addEventListener("roborns-theme", onStoreChange);
+  return () => window.removeEventListener("roborns-theme", onStoreChange);
+}
+
+function themeSnapshot() {
+  return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+}
+
 export default function Navbar() {
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
   const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const theme = useSyncExternalStore(subscribeTheme, themeSnapshot, () => "light");
 
   useEffect(() => {
-    const saved = localStorage.getItem("theme") as "light" | "dark" | null;
-    const mql = window.matchMedia("(prefers-color-scheme: dark)");
-    const currentTheme = saved || (mql.matches ? "dark" : "light");
-    setTheme(currentTheme);
-    document.documentElement.setAttribute("data-theme", currentTheme);
-  }, []);
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   useEffect(() => {
-    document.body.style.overflow = mobileNavOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [mobileNavOpen]);
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
-  useEffect(() => {
-    setMobileNavOpen(false);
-  }, [pathname]);
+  const close = () => setOpen(false);
 
   const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    localStorage.setItem("theme", nextTheme);
-    document.documentElement.setAttribute("data-theme", nextTheme);
+    const next = themeSnapshot() === "dark" ? "light" : "dark";
+    localStorage.setItem("theme", next);
+    document.documentElement.setAttribute("data-theme", next);
+    window.dispatchEvent(new Event("roborns-theme"));
   };
 
-  const close = () => setMobileNavOpen(false);
+  const logo = theme === "dark" ? darkLogo : lightLogo;
 
   return (
     <>
-      <nav>
-        <Link href="/" className="logo">
-          <Image
-            src={theme === "dark" ? darkLogo : lightLogo}
-            alt="Roborns Logo"
-            priority
-            width={40}
-            height={40}
-            style={{ width: "40px", height: "40px", objectFit: "contain" }}
-          />
-          <span className="logo-text">ROBORNS</span>
+    <header className="site-header">
+      <div className="nav-bar">
+        <Link href="/" className="brand">
+          <Image src={logo} alt="" width={36} height={36} />
+          <span>ROBORNS</span>
         </Link>
-
-        {/* Desktop nav links — hidden on mobile via CSS */}
         <ul className="nav-links">
-          {MAIN_LINKS.map((l) => (
-            <li key={l.href} className={pathname === l.href ? "active" : ""}>
-              <Link href={l.href}>{l.label}</Link>
+          {MAIN_LINKS.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                aria-current={pathname === link.href ? "page" : undefined}
+              >
+                {link.label}
+              </Link>
             </li>
           ))}
         </ul>
-
-        {/* Desktop right controls */}
-        <div className="nav-right">
-          <button onClick={toggleTheme} aria-label="Toggle Theme" className="theme-btn">
+        <div className="nav-actions">
+          <button type="button" className="icon-btn" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}>
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <Link href="/infrastructure" className="nav-cta">PROJECT →</Link>
-        </div>
-
-        {/* Mobile hamburger — hidden on desktop via CSS */}
-        <button
-          className="nav-mobile-toggle"
-          onClick={() => setMobileNavOpen((o) => !o)}
-          aria-label="Toggle menu"
-        >
-          {mobileNavOpen ? <X size={22} /> : <Menu size={22} />}
-        </button>
-      </nav>
-
-      {/* Fullscreen mobile overlay */}
-      <div className={`mobile-overlay${mobileNavOpen ? " open" : ""}`}>
-
-        {/* Overlay top bar */}
-        <div className="mobile-overlay-top">
-          <Link href="/" className="logo" onClick={close}>
-            <Image
-              src={theme === "dark" ? darkLogo : lightLogo}
-              alt="Roborns Logo"
-              width={36}
-              height={36}
-              style={{ width: "36px", height: "36px", objectFit: "contain" }}
-            />
-            <span className="logo-text">ROBORNS</span>
+          <Link href="/contact" className="btn">
+            Contact
           </Link>
-          <button className="nav-mobile-toggle overlay-close" onClick={close} aria-label="Close menu">
-            <X size={22} />
+          <button
+            type="button"
+            className="menu-btn"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+            <span className="sr-only" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }}>
+              {open ? "Close menu" : "Open menu"}
+            </span>
           </button>
         </div>
-
-        {/* Main nav links */}
-        <nav className="mobile-nav">
-          {MAIN_LINKS.map((l, i) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={`mobile-nav-link${pathname === l.href ? " active" : ""}`}
-              onClick={close}
-              style={{ animationDelay: `${i * 60}ms` }}
-            >
-              <span className="mobile-nav-index">0{i + 1}</span>
-              {l.label}
-              <span className="mobile-nav-arrow">→</span>
-            </Link>
-          ))}
-        </nav>
-
-        {/* Franchise — separate section */}
-        <div className="mobile-franchise">
-          <span className="mobile-section-label">Project</span>
-          <Link href="/infrastructure" className="mobile-franchise-link" onClick={close}>
-            Request Infrastructure →
-          </Link>
-        </div>
-
-        {/* Footer links */}
-        <div className="mobile-footer-links">
-          {FOOTER_LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className="mobile-footer-link" onClick={close}>
-              {l.label}
-            </Link>
-          ))}
-        </div>
-
-        <p className="mobile-overlay-copy">© 2026 Roborns. All rights reserved.</p>
       </div>
+    </header>
+      {open && (
+        <div className="overlay" id="mobile-nav">
+          <div className="overlay-top">
+            <Link href="/" className="brand" onClick={close}>
+              <Image src={logo} alt="" width={36} height={36} />
+              <span>ROBORNS</span>
+            </Link>
+            <button type="button" className="icon-btn" onClick={() => setOpen(false)} aria-label="Close menu">
+              <X size={20} />
+            </button>
+          </div>
+          <nav aria-label="Primary">
+            {MAIN_LINKS.map((link) => (
+              <Link key={link.href} href={link.href} onClick={close}>
+                {link.label}
+              </Link>
+            ))}
+            <Link href="/contact" onClick={close}>
+              Contact
+            </Link>
+          </nav>
+          <div className="more">
+            {MORE_LINKS.map((link) => (
+              <Link key={link.href} href={link.href} onClick={close}>
+                {link.label}
+              </Link>
+            ))}
+            <button type="button" onClick={toggleTheme} style={{ background: "none", border: 0, color: "var(--muted)", font: "inherit", cursor: "pointer", padding: 0 }}>
+              {theme === "dark" ? "Light theme" : "Dark theme"}
+            </button>
+          </div>
+        </div>
+      )}
     </>
   );
 }

@@ -3,9 +3,11 @@
 // which sources every figure from app/server/page.tsx, app/water/page.tsx, app/mineral/page.tsx,
 // app/page.tsx (home), and the internal financial model.
 
-export const PUE = 1.028; // app/server/page.tsx
-export const SEAWATER_FLOW_L_PER_H_PER_KW = 150; // app/server/page.tsx
-export const COOLANT_EXIT_TEMP_C = 65; // point value within published 60-70°C range
+// Illustrative sketch only. Not a measured result and not a commitment.
+// Public copy uses a design target of ~1.15 and does not state a coolant temperature.
+export const PUE = 1.15;
+export const SEAWATER_FLOW_L_PER_H_PER_KW = 150;
+export const COOLANT_EXIT_TEMP_C = null;
 
 // Waste-heat ratio: home page states 0.70 (~700kW/MW); the financial model's
 // "Heat available (2MW) ~1.6MW thermal" implies 0.80. Per §7.1/§6 of the technical
@@ -45,7 +47,7 @@ export interface SimulationResult {
   seawaterFlowLPerH: number;
   seawaterFlowLPerDay: number;
   wasteHeatKw: number;
-  coolantExitTempC: number;
+  coolantExitTempC: number | null;
   freshwaterLPerDay: number;
   freshwaterCapped: boolean;
   thermalAbsorbedMwhPerMonth: number;

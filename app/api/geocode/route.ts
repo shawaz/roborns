@@ -6,7 +6,7 @@ export async function GET(req: NextRequest) {
 
   const url = `https://nominatim.openstreetmap.org/search?${new URLSearchParams({ q, format: 'json', limit: '5' })}`;
   try {
-    const res = await fetch(url, { headers: { 'User-Agent': 'roborns.com infrastructure map (codelude@gmail.com)' } });
+    const res = await fetch(url, { headers: { 'User-Agent': 'roborns.com infrastructure map (shawaz@roborns.com)' } });
     if (!res.ok) return NextResponse.json([]);
     const data: { display_name: string; lat: string; lon: string }[] = await res.json();
     return NextResponse.json(data.map(d => ({
