@@ -1,105 +1,63 @@
 import Link from "next/link";
+import { pageMeta } from "@/lib/metadata";
+import { COOLING, EMAIL } from "@/lib/site";
 
-export const metadata = { title: "Careers — Roborns" };
+export const metadata = pageMeta({
+  title: "Careers",
+  description:
+    "Roborns is not hiring into an operating facility. These are disciplines the concept expects to need. Write to shawaz@roborns.com.",
+  path: "/career",
+});
 
-const OPENINGS = [
+const AREAS = [
   {
-    title: "Thermal Systems Engineer",
-    dept: "Engineering",
-    location: "Coastal Facility, India",
-    type: "Full-time",
-    desc: "Design and optimise waste-heat recovery loops for MED-TVC desalination systems. Experience with thermodynamic modelling and heat exchanger design required.",
+    title: "Thermal systems",
+    text: `Heat transfer for a warm-water loop and LT-MED. Cooling is ${COOLING}.`,
   },
   {
-    title: "Data Centre Infrastructure Specialist",
-    dept: "Infrastructure",
-    location: "Coastal Facility, India",
-    type: "Full-time",
-    desc: "Oversee server rack deployment, liquid immersion cooling systems, and power distribution. Strong background in hyperscale facility operations.",
+    title: "Data centre infrastructure",
+    text: "Power, layout, and operations for a hall that is still in design. There is no operating floor to run.",
   },
   {
-    title: "Hydrogeologist / Brine Analyst",
-    dept: "Minerals",
-    location: "Coastal Facility, India",
-    type: "Full-time",
-    desc: "Analyse brine composition, manage mineral extraction yields, and ensure product quality for lithium, magnesium, and salt streams.",
+    title: "Brine chemistry",
+    text: "Composition and handling of desalination concentrate, starting with salt. No extraction plant is producing.",
   },
   {
-    title: "Business Development Manager",
-    dept: "Commercial",
-    location: "Remote / Hybrid",
-    type: "Full-time",
-    desc: "Drive offtake agreements for water, minerals, and server co-location. Experience in infrastructure or commodity trading preferred.",
+    title: "Commercial development",
+    text: "Future conversations with coastal communities and offtakers. No supply contract is on offer today.",
   },
   {
-    title: "Environmental Compliance Officer",
-    dept: "Operations",
-    location: "Coastal Facility, India",
-    type: "Full-time",
-    desc: "Ensure all facility operations meet coastal environmental regulations. Manage permitting, impact assessments, and stakeholder reporting.",
+    title: "Environmental permitting",
+    text: "Coastal studies and the permissions a future site would need. No site has been secured.",
   },
-];
-
-const VALUES = [
-  { icon: "⚡", title: "Zero Waste Culture", desc: "Every resource loop is closed. We don't discard energy, water, or materials — we transform them." },
-  { icon: "🌊", title: "Coastal Stewardship", desc: "Our facilities are built in harmony with coastal ecosystems, not at the expense of them." },
-  { icon: "🔬", title: "Engineering-First", desc: "Problems are solved from first principles. We build things that have never been built before." },
-  { icon: "🌍", title: "Mission-Driven", desc: "We're solving real infrastructure shortages — water, energy, and minerals — at the same time." },
 ];
 
 export default function CareerPage() {
   return (
-    <div className="page" style={{ minHeight: "100vh" }}>
-      <section className="contact-hero">
-        <div className="hero-tag" style={{ color: "var(--accent)", marginBottom: "1rem" }}>Careers</div>
-        <h1>Build What&apos;s Never<br /><em>Been Built</em></h1>
-        <p className="contact-hero-body">
-          Roborns is assembling a team of engineers, scientists, and operators to run the world&apos;s first fully circular coastal infrastructure facility.
+    <article className="wrap" style={{ paddingBottom: "4rem" }}>
+      <header className="page-hero">
+        <p className="eyebrow">Careers</p>
+        <h1>Disciplines the project expects to need.</h1>
+        <p className="lede">
+          Roborns is not hiring into an operating facility, and it does not claim to be the first of anything. These notes describe the work. They are not open requisitions with a site, a start date, or a salary.
         </p>
-      </section>
-
-      <div style={{ padding: "4rem" }}>
-        <div className="section-label">Company Values</div>
-        <div className="pillars-grid" style={{ marginBottom: "5rem" }}>
-          {VALUES.map((v) => (
-            <div key={v.title} className="pillar">
-              <div className="pillar-icon">{v.icon}</div>
-              <div className="pillar-title">{v.title}</div>
-              <p className="pillar-desc">{v.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="section-label">Open Positions</div>
-        <div style={{ display: "flex", flexDirection: "column", gap: "1px", background: "var(--card-border)", border: "1px solid var(--card-border)" }}>
-          {OPENINGS.map((job) => (
-            <div key={job.title} className="job-row">
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem", marginBottom: "0.75rem" }}>
-                <div>
-                  <h3 style={{ fontSize: "1rem", fontWeight: 700, marginBottom: "0.3rem" }}>{job.title}</h3>
-                  <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.6rem", color: "var(--accent)", letterSpacing: "0.1em" }}>{job.dept}</span>
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.6rem", color: "var(--muted)", letterSpacing: "0.1em" }}>{job.location}</span>
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.6rem", color: "var(--muted)", letterSpacing: "0.1em" }}>{job.type}</span>
-                  </div>
-                </div>
-                <Link href="/infrastructure" className="btn-outline" style={{ fontSize: "0.62rem", padding: "0.5rem 1.2rem" }}>
-                  Apply →
-                </Link>
-              </div>
-              <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem", color: "var(--muted)", lineHeight: 1.8, fontWeight: 300, maxWidth: "640px" }}>{job.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        <div style={{ marginTop: "3rem", background: "var(--card-bg)", border: "1px solid var(--card-border)", padding: "2.5rem" }}>
-          <h3 style={{ fontSize: "1rem", fontWeight: 700, marginBottom: "0.75rem" }}>Don&apos;t see your role?</h3>
-          <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem", color: "var(--muted)", lineHeight: 1.8, marginBottom: "1.5rem" }}>
-            We&apos;re always open to exceptional people. Send us your background and what problem you want to help solve.
-          </p>
-          <Link href="/infrastructure" className="btn-primary">Get in Touch →</Link>
-        </div>
+      </header>
+      <div className="faq">
+        {AREAS.map((area) => (
+          <article key={area.title}>
+            <h3>{area.title}</h3>
+            <p>{area.text}</p>
+          </article>
+        ))}
       </div>
-    </div>
+      <p style={{ marginTop: "2rem" }}>
+        <Link className="btn" href="/contact?topic=careers">
+          Get in touch
+        </Link>
+      </p>
+      <p className="mail-fallback" style={{ marginTop: "0.9rem" }}>
+        Or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
+      </p>
+    </article>
   );
 }

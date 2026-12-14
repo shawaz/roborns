@@ -1,87 +1,75 @@
 import Link from "next/link";
+import { pageMeta } from "@/lib/metadata";
+import { COOLING, EMAIL, HEAT_REUSE } from "@/lib/site";
 
-export const metadata = { title: "Help — Roborns" };
+export const metadata = pageMeta({
+  title: "Help",
+  description:
+    "Roborns is a concept. Nothing is in production, no site has been secured, and the only contact address is shawaz@roborns.com.",
+  path: "/help",
+});
 
 const FAQS = [
   {
-    q: "How do I start a water offtake agreement?",
-    a: "Visit our Water page to use the offtake calculator. Once you have a volume and contract term in mind, submit an enquiry via the Contact page or email supply@codelude.com. Our commercial team will respond within 2 business days.",
+    q: "Is anything in production?",
+    a: "No. Nothing is in production. There is no operating data centre, desalination plant, or mineral line, and you cannot buy compute, water, or minerals from this website.",
   },
   {
-    q: "What server co-location options are available?",
-    a: "We offer rack-level and cage-level co-location with liquid immersion cooling. Capacity ranges from 10 kW racks to dedicated 500 kW halls. Visit the Server page to explore configurations and start an enquiry.",
+    q: "Where is the facility?",
+    a: "A coastal site in India is being studied. Early conversations with landowners are not a secured site. Visits are not possible yet, because there is no facility to visit.",
   },
   {
-    q: "What minerals does Roborns extract and sell?",
-    a: "Our brine extraction wing produces sodium chloride (NaCl), magnesium sulphate, potassium chloride, and lithium carbonate concentrate. Product availability and volumes vary by facility phase. Contact minerals@codelude.com for current availability.",
+    q: "How would the servers be cooled?",
+    a: `With ${COOLING}. Heat would leave the hall in warm water — a high-temperature coolant. A specific temperature is not stated, because the cooling design is not finished.`,
   },
   {
-    q: "How is waste heat from servers used?",
-    a: "Server racks are cooled via liquid immersion. The heated coolant (65°C+) is routed directly into our Multi-Effect Distillation desalination system, which uses this heat to flash-evaporate and distill seawater. No additional energy source is required for desalination.",
+    q: "How would that heat be used?",
+    a: HEAT_REUSE + " Desalination energy is not claimed to be zero, and the project is not described as zero-carbon or net-zero.",
   },
   {
-    q: "Where is the Roborns facility located?",
-    a: "Our inaugural facility is on the Indian coastline. Exact location details are shared under NDA with prospective partners and clients. Contact us to arrange a facility visit.",
+    q: "What minerals would be recovered?",
+    a: "Brine handling is in development and starts with salt (NaCl). Nothing is produced. Other salts may be studied. Zero liquid discharge is not claimed.",
   },
   {
-    q: "Can I visit the facility?",
-    a: "Yes — we welcome site visits from prospective partners, investors, and offtake clients. Use the Contact page to request a visit and we will arrange access with our operations team.",
+    q: "Can I sign a contract?",
+    a: "No offtake or colocation contract is offered. Any future terms would exist only in a document both sides sign. Minimum terms are not published because there is no service.",
   },
   {
-    q: "What are the minimum contract terms?",
-    a: "Water offtake agreements start at 1-year terms with volume flexibility. Server co-location requires a minimum 12-month commitment. Mineral supply contracts are negotiated on a per-product basis.",
+    q: "How do I reach you?",
+    a: `Use the contact page or email ${EMAIL}. That is the only address this site publishes.`,
   },
-];
-
-const CHANNELS = [
-  { label: "General Enquiries", val: "roborns@codelude.com" },
-  { label: "Water Supply", val: "supply@codelude.com" },
-  { label: "Server & Infrastructure", val: "infra@codelude.com" },
-  { label: "Minerals", val: "minerals@codelude.com" },
-  { label: "Careers", val: "careers@codelude.com" },
-  { label: "Press & Media", val: "press@codelude.com" },
-  { label: "Legal", val: "legal@codelude.com" },
 ];
 
 export default function HelpPage() {
   return (
-    <div className="page" style={{ minHeight: "100vh" }}>
-      <section className="contact-hero">
-        <div className="hero-tag" style={{ color: "var(--accent)", marginBottom: "1rem" }}>Help</div>
-        <h1>How Can We<br /><em>Help?</em></h1>
-        <p className="contact-hero-body">
-          Answers to common questions about our services, infrastructure, and how to get started.
+    <article className="wrap" style={{ paddingBottom: "4rem" }}>
+      <header className="page-hero">
+        <p className="eyebrow">Help</p>
+        <h1>Nothing is in production yet.</h1>
+        <p className="lede">
+          These answers describe the project as it is: a concept, with no operating facility.
         </p>
-      </section>
-
-      <div className="help-layout" style={{ padding: "4rem", display: "grid", gridTemplateColumns: "1fr 340px", gap: "5rem", alignItems: "start" }}>
-        <div>
-          <div className="section-label">Frequently Asked Questions</div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "1px", background: "var(--card-border)", border: "1px solid var(--card-border)" }}>
-            {FAQS.map((item) => (
-              <div key={item.q} style={{ background: "var(--card-bg)", padding: "2rem" }}>
-                <h3 style={{ fontSize: "0.9rem", fontWeight: 700, marginBottom: "0.75rem", color: "var(--off-white)" }}>{item.q}</h3>
-                <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem", color: "var(--muted)", lineHeight: 1.9, fontWeight: 300 }}>{item.a}</p>
-              </div>
-            ))}
-          </div>
+      </header>
+      <div className="split">
+        <div className="faq">
+          {FAQS.map((item) => (
+            <article key={item.q}>
+              <h3>{item.q}</h3>
+              <p>{item.a}</p>
+            </article>
+          ))}
         </div>
-
-        <div className="help-sidebar" style={{ position: "sticky", top: "100px" }}>
-          <div className="section-label">Contact Channels</div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "1px", background: "var(--card-border)", border: "1px solid var(--card-border)", marginBottom: "2rem" }}>
-            {CHANNELS.map((ch) => (
-              <div key={ch.label} className="channel-row">
-                <span className="channel-name">{ch.label}</span>
-                <span className="channel-val">{ch.val}</span>
-              </div>
-            ))}
+        <aside className="stack">
+          <div className="note">
+            <p>
+              One inbox: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            </p>
           </div>
-          <Link href="/infrastructure" className="btn-primary" style={{ display: "block", textAlign: "center" }}>
-            Send a Message →
+          <Link className="btn" href="/contact">
+            Send a message
           </Link>
-        </div>
+        </aside>
       </div>
-    </div>
+    </article>
   );
 }
