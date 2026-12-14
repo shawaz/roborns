@@ -2,7 +2,7 @@ import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
   title: "Compute Colocation — Roborns",
-  description: "Colocation for customers who bring their own GPUs. Priced in rupees per kilowatt per month, on request.",
+  description: "Planned colocation: space, power, and cooling. Pricing on request. No live hall and no rental calculator.",
   path: "/server",
   image: "/images/compute.webp",
 });

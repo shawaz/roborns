@@ -2,7 +2,7 @@ import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
   title: "Mineral Supply — Roborns",
-  description: "Design-target salts from brine: sodium chloride, magnesium hydroxide, potassium chloride, and bromine. Offtake letters of intent invited for 2027.",
+  description: "A later lab phase for salts from brine. Not a product line, and not priced.",
   path: "/mineral",
   image: "/images/minerals.webp",
 });

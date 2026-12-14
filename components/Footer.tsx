@@ -34,7 +34,7 @@ export default function Footer() {
           <a href="mailto:hello@roborns.com">hello@roborns.com</a>
         </span>
         <p className="site-disclaimer">
-          Forward-looking figures are design targets and may change. Nothing on this site is an offer of securities. Investor materials are available on request to eligible investors, by private placement only.
+          Nothing on this site is an offer of securities, and no return is stated or implied. Investor materials are available only under an NDA via roborns@codelude.com. The company is pre-revenue. No hall is operating.
         </p>
       </div>
     </footer>

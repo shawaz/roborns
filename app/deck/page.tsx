@@ -15,7 +15,7 @@ export default function DeckPage() {
         <div className="hero-tag">Not published</div>
         <h1>This deck is offline.</h1>
         <p className="contact-hero-body">
-          Investor materials are available on request to eligible investors. This page is not an offer of securities.
+          The deck is not published. Investor materials are available only under an NDA. Email roborns@codelude.com. This page is not an offer of securities and states no return.
         </p>
         <Link href="/investors" className="btn-primary">Request materials →</Link>
       </section>

@@ -11,45 +11,45 @@ const OPENINGS = [
   {
     title: "Thermal Systems Engineer",
     dept: "Engineering",
-    location: "Coastal Facility, India",
+    location: "India — no operating site yet",
     type: "Full-time",
-    desc: "Design and optimise waste-heat recovery loops for LT-MED desalination. Experience with thermodynamic modelling and heat exchanger design required.",
+    desc: "Help design a future waste-heat loop for low-temperature distillation. The plant is not built. Thermodynamic modelling and heat-exchanger design matter.",
   },
   {
     title: "Data Centre Infrastructure Specialist",
     dept: "Infrastructure",
-    location: "Coastal Facility, India",
+    location: "India — no operating site yet",
     type: "Full-time",
-    desc: "Oversee server rack deployment, liquid immersion cooling systems, and power distribution. Strong background in hyperscale facility operations.",
+    desc: "Help specify immersion cooling and power distribution for a hall that is still a plan, not a live facility.",
   },
   {
     title: "Hydrogeologist / Brine Analyst",
     dept: "Minerals",
-    location: "Coastal Facility, India",
+    location: "India — no operating site yet",
     type: "Full-time",
-    desc: "Analyse brine composition and extraction yields for sodium chloride, magnesium hydroxide, potassium chloride, and bromine.",
+    desc: "Prepare the analytical work a later minerals lab would need: sodium chloride, magnesium hydroxide, potassium chloride, and bromine. There is no lab yet.",
   },
   {
     title: "Business Development Manager",
     dept: "Commercial",
     location: "Remote / Hybrid",
     type: "Full-time",
-    desc: "Drive offtake agreements for water, minerals, and server co-location. Experience in infrastructure or commodity trading preferred.",
+    desc: "Hold conversations about future colocation. Water and minerals are later phases, not contracts to close now.",
   },
   {
     title: "Environmental Compliance Officer",
     dept: "Operations",
-    location: "Coastal Facility, India",
+    location: "India — no operating site yet",
     type: "Full-time",
-    desc: "Ensure all facility operations meet coastal environmental regulations. Manage permitting, impact assessments, and stakeholder reporting.",
+    desc: "Prepare coastal permitting and impact work for a project that does not yet have a published site.",
   },
 ];
 
 const VALUES = [
-  { icon: "⚡", title: "Zero Waste Culture", desc: "Every resource loop is closed. We don't discard energy, water, or materials — we transform them." },
-  { icon: "🌊", title: "Coastal Stewardship", desc: "Our facilities are built in harmony with coastal ecosystems, not at the expense of them." },
-  { icon: "🔬", title: "Engineering-First", desc: "Problems are solved from first principles. We build things that have never been built before." },
-  { icon: "🌍", title: "Mission-Driven", desc: "We're solving real infrastructure shortages — water, energy, and minerals — at the same time." },
+  { icon: "01", title: "Colocation first", desc: "The business to design is space, power, and cooling. Other loops come later, and only if the hall exists." },
+  { icon: "02", title: "Coast, carefully", desc: "A coastal site has to earn its permits. Nothing is described here as already built." },
+  { icon: "03", title: "Say what is known", desc: "Unmeasured numbers stay off the website. A plan is labelled as a plan." },
+  { icon: "04", title: "Pre-revenue", desc: "The company is raising nothing on this page and operating nothing on this page." },
 ];
 
 export default function CareerPage() {
@@ -57,9 +57,9 @@ export default function CareerPage() {
     <div className="page" style={{ minHeight: "100vh" }}>
       <section className="contact-hero">
         <div className="hero-tag" style={{ color: "var(--accent)", marginBottom: "1rem" }}>Careers</div>
-        <h1>Build What&apos;s Never<br /><em>Been Built</em></h1>
+        <h1>Early <em>roles.</em></h1>
         <p className="contact-hero-body">
-          Roborns is assembling a team of engineers, scientists, and operators to run the world&apos;s first fully circular coastal infrastructure facility.
+          Roborns is pre-revenue and has no operating hall. These roles are for people who want to help design that plan, not run a plant that already exists.
         </p>
       </section>
 

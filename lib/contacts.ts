@@ -6,5 +6,5 @@ export const CONTACTS = [
   { label: "Careers", email: "careers@roborns.com" },
   { label: "Press & Media", email: "press@roborns.com" },
   { label: "Legal", email: "legal@roborns.com" },
-  { label: "Investors", email: "investors@roborns.com" },
+  { label: "Investors (NDA)", email: "roborns@codelude.com" },
 ] as const;

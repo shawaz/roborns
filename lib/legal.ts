@@ -11,8 +11,8 @@ export const LEGAL_SECTIONS: LegalSection[] = [
     id: "terms",
     title: "Terms of Service",
     paragraphs: [
-      "By accessing or using Roborns infrastructure services, you agree to be bound by these terms. Our services encompass server co-location, desalinated water supply, and mineral extraction offtake contracts.",
-      "All service agreements are subject to a minimum contract period as specified in individual offtake agreements. Early termination may incur fees as outlined in your service contract.",
+      "These terms govern use of this website. Roborns is pre-revenue. Publishing them is not a representation that a hall, a water supply, or a mineral contract is available.",
+      "If a service agreement is signed later, its term, price, and notice periods are whatever that agreement says. This website does not set them.",
       "Roborns reserves the right to modify service parameters with 30 days written notice. Clients may terminate agreements without penalty if modifications materially affect agreed service levels.",
     ],
   },

@@ -2,7 +2,7 @@ import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
   title: "Water Offtake — Roborns",
-  description: "LT-MED fresh water from server heat. Indicative rupee ranges or a quote on request. Not a public dollar price.",
+  description: "A later phase of the Roborns plan: low-temperature distillation using waste heat. Not operating, and not priced.",
   path: "/water",
   image: "/images/water.webp",
 });

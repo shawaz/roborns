@@ -1,10 +1,8 @@
-import Link from "next/link";
-import { LeadForm } from "@/components/LeadForm";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
   title: "Investors — Roborns",
-  description: "Investor materials are available on request to eligible investors. This page is not an offer of securities.",
+  description: "Investor materials are available only under an NDA. This page is not an offer of securities and states no return.",
   path: "/investors",
 });
 
@@ -13,29 +11,21 @@ export default function InvestorsPage() {
     <div className="page" style={{ minHeight: "100vh" }}>
       <section className="contact-hero">
         <div className="hero-tag">Investors</div>
-        <h1>Materials on<br /><em>request.</em></h1>
+        <h1>Under an <em>NDA.</em></h1>
         <p className="contact-hero-body">
-          Investor materials are available on request to eligible investors. Nothing on this website is an offer or solicitation of securities. No ticket size and no security type are published here.
+          Investor materials are available only under a non-disclosure agreement. Email roborns@codelude.com. Nothing on this website is an offer or solicitation of securities. No return, valuation, ticket, or instrument is stated here.
+        </p>
+        <p>
+          <a className="btn-primary" href="mailto:roborns@codelude.com?subject=NDA%20request%20for%20Roborns%20investor%20materials">
+            Email roborns@codelude.com
+          </a>
         </p>
       </section>
-      <div className="contact-body">
-        <div>
-          <LeadForm
-            interest="Investor materials"
-            config="Request for investor materials. Eligible investors only. Not a public offer."
-            source="roborns.com/investors"
-            initialOpen
-            label="Request materials →"
-          />
-        </div>
-        <div>
-          <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.76rem", color: "var(--muted)", lineHeight: 1.8 }}>
-            Participation, if any, is by private placement only. Email <Link href="mailto:investors@roborns.com" style={{ color: "var(--accent)" }}>investors@roborns.com</Link>.
-          </p>
-          <p className="todo-note" style={{ marginTop: "1rem" }}>
-            TODO: eligibility check and NDA before any data room. This form only records a request.
-          </p>
-        </div>
+      <div className="page-narrow prose">
+        <p>
+          This address is for eligible investors asking for materials. It is not a public subscription and it does not take payment.
+        </p>
+        <p className="todo-note">TODO: the NDA and any eligibility check, before a document is sent. Directors are not listed yet.</p>
       </div>
     </div>
   );

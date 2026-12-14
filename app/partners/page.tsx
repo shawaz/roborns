@@ -13,7 +13,7 @@ export default function PartnersPage() {
         <div className="hero-tag">Partners</div>
         <h1>Partners.</h1>
         <p className="contact-hero-body">
-          Coming soon. A name appears here only after written consent. No equipment vendor, utility, or offtaker is listed yet.
+          Coming soon. A name appears here only after that organisation has agreed in writing. Nobody is listed yet.
         </p>
       </section>
       <div style={{ padding: "4rem", maxWidth: "720px" }}>

@@ -2,7 +2,7 @@ import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
   title: "News — Roborns",
-  description: "Roborns will publish announcements only when each item can be tagged Verified or Contracted.",
+  description: "Roborns has no public announcements. Updates will appear when they can be verified.",
   path: "/news",
 });
 
@@ -11,15 +11,13 @@ export default function NewsPage() {
     <div className="page" style={{ minHeight: "100vh" }}>
       <section className="contact-hero">
         <div className="hero-tag">News</div>
-        <h1>No items<br /><em>published.</em></h1>
+        <h1>Nothing to <em>report.</em></h1>
         <p className="contact-hero-body">
-          Earlier posts claimed a groundbreaking, a municipal water contract, a pilot uptime result, a funding close, and a brine-metals paper. Those posts did not carry evidence on this site, so they have been taken down. A new item will appear here only when it can be tagged Verified or Contracted.
+          There are no project announcements on this site. A post will appear here only when it can be checked against a document or a photograph.
         </p>
       </section>
-      <div style={{ padding: "4rem", maxWidth: "760px" }}>
-        <p className="todo-note">
-          TODO: owner to confirm whether any withdrawn item should return, and to attach the permit, photo, contract, or filing.
-        </p>
+      <div className="page-narrow">
+        <p className="todo-note">TODO: the owner decides what, if anything, is ready to publish, and attaches the document or photograph.</p>
       </div>
     </div>
   );

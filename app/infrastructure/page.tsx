@@ -230,7 +230,7 @@ export default function InfrastructureRequest() {
 
             <div className="form-group" style={{ marginBottom: "2rem" }}>
               <label className="form-label">Special Site Requirements or Comments</label>
-              <textarea className="form-textarea" rows={4} value={notes} onChange={e => setNotes(e.target.value)} placeholder="E.g., power grid limitations, unique environmental factors, municipal offtake agreements..." />
+              <textarea className="form-textarea" rows={4} value={notes} onChange={e => setNotes(e.target.value)} placeholder="What you want to ask. Do not assume a hall, a water contract, or a price." />
             </div>
 
             {/* Brief Configuration Preview */}

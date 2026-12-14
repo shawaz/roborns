@@ -12,8 +12,8 @@ export const metadata = pageMeta({
 const INTERESTS = [
   "General enquiry",
   "Compute colocation",
-  "Water offtake",
-  "Mineral supply",
+  "Water pilot",
+  "Minerals lab",
   "Infrastructure project",
   "Careers",
   "Press",
