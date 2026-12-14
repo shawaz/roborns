@@ -1,155 +1,80 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { Sun, Moon, X, Menu } from "lucide-react";
-import Image from "next/image";
-import lightLogo from '../public/logo.png';
-import darkLogo from '../public/logo-dark.png';
 
-const MAIN_LINKS = [
-  { href: "/server", label: "Compute" },
+const LINKS = [
+  { href: "/compute", label: "Compute" },
   { href: "/water", label: "Water" },
   { href: "/mineral", label: "Mineral" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/roadmap", label: "Roadmap" },
 ];
 
-const FOOTER_LINKS = [
-  { href: "/legal", label: "Legal" },
-  { href: "/career", label: "Career" },
-  { href: "/news", label: "News" },
-  { href: "/help", label: "Help" },
-];
+function current(pathname: string, href: string) {
+  const path = pathname.replace(/\/$/, "") || "/";
+  return path === href;
+}
 
 export default function Navbar() {
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
   const pathname = usePathname();
+  const [openedAt, setOpenedAt] = useState<string | null>(null);
+  const open = openedAt === pathname;
 
   useEffect(() => {
-    const saved = localStorage.getItem("theme") as "light" | "dark" | null;
-    const mql = window.matchMedia("(prefers-color-scheme: dark)");
-    const currentTheme = saved || (mql.matches ? "dark" : "light");
-    setTheme(currentTheme);
-    document.documentElement.setAttribute("data-theme", currentTheme);
-  }, []);
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   useEffect(() => {
-    document.body.style.overflow = mobileNavOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [mobileNavOpen]);
-
-  useEffect(() => {
-    setMobileNavOpen(false);
-  }, [pathname]);
-
-  const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    localStorage.setItem("theme", nextTheme);
-    document.documentElement.setAttribute("data-theme", nextTheme);
-  };
-
-  const close = () => setMobileNavOpen(false);
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenedAt(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <>
-      <nav>
-        <Link href="/" className="logo">
-          <Image
-            src={theme === "dark" ? darkLogo : lightLogo}
-            alt="Roborns Logo"
-            priority
-            width={40}
-            height={40}
-            style={{ width: "40px", height: "40px", objectFit: "contain" }}
-          />
-          <span className="logo-text">ROBORNS</span>
+    <header>
+      <nav className="nav" aria-label="Primary">
+        <Link href="/" className="wordmark">
+          <i aria-hidden="true" />
+          Roborns
         </Link>
-
-        {/* Desktop nav links — hidden on mobile via CSS */}
         <ul className="nav-links">
-          {MAIN_LINKS.map((l) => (
-            <li key={l.href} className={pathname === l.href ? "active" : ""}>
-              <Link href={l.href}>{l.label}</Link>
+          {LINKS.map((link) => (
+            <li key={link.href}>
+              <Link href={link.href} aria-current={current(pathname, link.href) ? "page" : undefined}>
+                {link.label}
+              </Link>
             </li>
           ))}
         </ul>
-
-        {/* Desktop right controls */}
-        <div className="nav-right">
-          <button onClick={toggleTheme} aria-label="Toggle Theme" className="theme-btn">
-            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-          </button>
-          <Link href="/infrastructure" className="nav-cta">PROJECT →</Link>
-        </div>
-
-        {/* Mobile hamburger — hidden on desktop via CSS */}
+        <Link href="/contact" className="btn nav-enquire">Enquire</Link>
         <button
-          className="nav-mobile-toggle"
-          onClick={() => setMobileNavOpen((o) => !o)}
-          aria-label="Toggle menu"
+          type="button"
+          className="nav-toggle"
+          aria-expanded={open}
+          aria-controls="site-menu"
+          onClick={() => setOpenedAt(open ? null : pathname)}
         >
-          {mobileNavOpen ? <X size={22} /> : <Menu size={22} />}
+          {open ? "Close" : "Menu"}
         </button>
       </nav>
-
-      {/* Fullscreen mobile overlay */}
-      <div className={`mobile-overlay${mobileNavOpen ? " open" : ""}`}>
-
-        {/* Overlay top bar */}
-        <div className="mobile-overlay-top">
-          <Link href="/" className="logo" onClick={close}>
-            <Image
-              src={theme === "dark" ? darkLogo : lightLogo}
-              alt="Roborns Logo"
-              width={36}
-              height={36}
-              style={{ width: "36px", height: "36px", objectFit: "contain" }}
-            />
-            <span className="logo-text">ROBORNS</span>
+      <div id="site-menu" className={open ? "menu open" : "menu"} hidden={!open}>
+        {LINKS.map((link) => (
+          <Link key={link.href} href={link.href} onClick={() => setOpenedAt(null)}>
+            {link.label}
           </Link>
-          <button className="nav-mobile-toggle overlay-close" onClick={close} aria-label="Close menu">
-            <X size={22} />
-          </button>
-        </div>
-
-        {/* Main nav links */}
-        <nav className="mobile-nav">
-          {MAIN_LINKS.map((l, i) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={`mobile-nav-link${pathname === l.href ? " active" : ""}`}
-              onClick={close}
-              style={{ animationDelay: `${i * 60}ms` }}
-            >
-              <span className="mobile-nav-index">0{i + 1}</span>
-              {l.label}
-              <span className="mobile-nav-arrow">→</span>
-            </Link>
-          ))}
-        </nav>
-
-        {/* Franchise — separate section */}
-        <div className="mobile-franchise">
-          <span className="mobile-section-label">Project</span>
-          <Link href="/infrastructure" className="mobile-franchise-link" onClick={close}>
-            Request Infrastructure →
-          </Link>
-        </div>
-
-        {/* Footer links */}
-        <div className="mobile-footer-links">
-          {FOOTER_LINKS.map((l) => (
-            <Link key={l.href} href={l.href} className="mobile-footer-link" onClick={close}>
-              {l.label}
-            </Link>
-          ))}
-        </div>
-
-        <p className="mobile-overlay-copy">© 2026 Roborns. All rights reserved.</p>
+        ))}
+        <Link href="/contact" onClick={() => setOpenedAt(null)}>Enquire</Link>
+        <Link href="/about" onClick={() => setOpenedAt(null)}>About</Link>
+        <p className="menu-meta">Early-stage concept. Nothing is built.</p>
       </div>
-    </>
+    </header>
   );
 }
