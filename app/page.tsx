@@ -26,7 +26,7 @@ export default function Home() {
           </h1>
           <p className="hero-body">{THESIS}</p>
           <div className="hero-actions">
-            <Link href="/server" className="btn-primary">Colocation</Link>
+            <Link href="/compute" className="btn-primary">Colocation</Link>
             <Link href="/how-it-works" className="btn-ghost">How it would work →</Link>
           </div>
         </div>
@@ -35,7 +35,7 @@ export default function Home() {
       <section className="home-products" id="offerings">
         <div className="section-label">The plan</div>
         <div className="products-grid">
-          <Link href="/server" className="product-card">
+          <Link href="/compute" className="product-card">
             <div className="product-accent accent-server"></div>
             <div className="card-image-wrap">
               <Image src="/images/compute.webp" alt="Design visualisation of immersion-cooled compute" fill sizes="(max-width: 900px) 100vw, 33vw" />
@@ -80,12 +80,29 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="home-products" style={{ borderTop: "1px solid var(--card-border)" }}>
+        <div className="section-label">Illustrative model</div>
+        <div className="how-grid">
+          <div className="page-image-wrap" style={{ margin: 0 }}>
+            <Image src="/images/compute.webp" alt="Design visualisation of a compute hall" fill sizes="(max-width: 900px) 100vw, 60vw" />
+            <span className="design-caption">Design visualisation</span>
+          </div>
+          <div>
+            <h2>A drawing you can <em>turn.</em></h2>
+            <p className="prose">
+              The model shows seawater, warm return, fresh water, and brine as coloured particles. The numbers are indexes in a toy simulation. They are not readings from a Roborns site.
+            </p>
+            <Link href="/demo" className="btn-primary">Open the simulation</Link>
+          </div>
+        </div>
+      </section>
+
       <section id="roadmap" style={{ padding: "5rem 4rem", borderTop: "1px solid var(--card-border)" }}>
         <div className="section-label">Roadmap</div>
         <h2 style={{ maxWidth: "16ch" }}>Six phases. <em>None of them built.</em></h2>
         <PhaseRoadmap />
         <p style={{ marginTop: "1.5rem" }}>
-          <Link href="/status" className="btn-ghost">Permit tracker →</Link>
+          <Link href="/roadmap" className="btn-ghost">Permit tracker →</Link>
         </p>
       </section>
 

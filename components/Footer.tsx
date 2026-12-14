@@ -4,11 +4,11 @@ import { COPYRIGHT, LEGAL_CIN, LEGAL_OFFICE } from "@/lib/company";
 const LINKS = [
   { href: "/about", label: "About" },
   { href: "/how-it-works", label: "How it works" },
-  { href: "/status", label: "Status" },
+  { href: "/roadmap", label: "Roadmap" },
   { href: "/partners", label: "Partners" },
   { href: "/investors", label: "Investors" },
   { href: "/contact", label: "Contact" },
-  { href: "/career", label: "Career" },
+  { href: "/careers", label: "Careers" },
   { href: "/news", label: "News" },
   { href: "/help", label: "Help" },
   { href: "/legal", label: "Legal" },

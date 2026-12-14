@@ -1,4 +1,6 @@
-export const SITE_URL = "https://roborns.com";
+export const SITE_URL = "https://roborns.codelude.com";
+
+export const ENQUIRY_EMAIL = "roborns@codelude.com";
 
 export const LEGAL_NAME = "Codelude Software Private Limited";
 export const LEGAL_CIN = "U63119KA2026PTC230655";

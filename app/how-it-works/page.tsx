@@ -43,7 +43,7 @@ export default function HowItWorksPage() {
         <h2>Where this sits in time</h2>
         <PhaseRoadmap />
         <p style={{ marginTop: "2rem" }}>
-          <Link href="/server" className="btn-outline">Colocation</Link>
+          <Link href="/compute" className="btn-outline">Colocation</Link>
         </p>
       </div>
     </div>

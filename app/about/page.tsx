@@ -24,9 +24,9 @@ export default function AboutPage() {
         </p>
         <LegalIdentity />
         <p>
-          <Link href="/career" style={{ color: "var(--accent)" }}>Careers</Link>
+          <Link href="/careers" style={{ color: "var(--accent)" }}>Careers</Link>
           {" · "}
-          <Link href="/status" style={{ color: "var(--accent)" }}>Roadmap</Link>
+          <Link href="/roadmap" style={{ color: "var(--accent)" }}>Roadmap</Link>
         </p>
       </div>
     </div>

@@ -14,14 +14,15 @@ const MAIN_LINKS = [
   { href: "/water", label: "Water" },
   { href: "/mineral", label: "Mineral" },
   { href: "/how-it-works", label: "How it works" },
+  { href: "/demo", label: "Demo" },
 ];
 
 const FOOTER_LINKS = [
   { href: "/about", label: "About" },
-  { href: "/status", label: "Status" },
+  { href: "/roadmap", label: "Roadmap" },
   { href: "/partners", label: "Partners" },
   { href: "/contact", label: "Contact" },
-  { href: "/career", label: "Career" },
+  { href: "/careers", label: "Careers" },
   { href: "/news", label: "News" },
   { href: "/help", label: "Help" },
   { href: "/legal", label: "Legal" },

@@ -1,23 +1,25 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/company";
 
+export const dynamic = "force-static";
+
 const PATHS = [
   "/",
-  "/server",
+  "/compute",
   "/water",
   "/mineral",
   "/how-it-works",
-  "/infrastructure",
-  "/status",
-  "/partners",
-  "/sustainability",
+  "/demo",
+  "/roadmap",
   "/about",
-  "/career",
+  "/careers",
+  "/contact",
+  "/investors",
   "/help",
   "/news",
+  "/partners",
   "/press",
-  "/investors",
-  "/contact",
+  "/sustainability",
   "/legal",
   "/privacy",
   "/terms",

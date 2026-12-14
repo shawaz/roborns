@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { ENQUIRY_EMAIL } from "@/lib/company";
 
 interface Props {
   interest: string;
@@ -17,30 +18,22 @@ export function LeadForm({ interest, config, source, accent = "var(--accent)", l
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "success">("idle");
 
-  async function submit(e: React.FormEvent) {
+  function submit(e: React.FormEvent) {
     e.preventDefault();
-    setStatus("loading");
-    try {
-      const res = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message, interest: selectedInterest, config, source }),
-      });
-      setStatus(res.ok ? "success" : "error");
-    } catch {
-      setStatus("error");
-    }
+    const body = [`Name: ${name}`, `Email: ${email}`, `Interest: ${selectedInterest}`, config ? `Note: ${config}` : "", source ? `Page: ${source}` : "", "", message].filter(Boolean).join("\n");
+    window.location.href = `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent(selectedInterest)}&body=${encodeURIComponent(body)}`;
+    setStatus("success");
   }
 
   if (status === "success") {
     return (
       <div style={{ background: "rgba(93,202,165,0.06)", border: `1px solid ${accent}`, padding: "1.5rem", textAlign: "center" }}>
         <div style={{ fontSize: "1.4rem", marginBottom: "0.6rem", color: accent }}>✓</div>
-        <div style={{ fontWeight: 700, fontSize: "0.9rem", marginBottom: "0.5rem" }}>Enquiry Received</div>
+        <div style={{ fontWeight: 700, fontSize: "0.9rem", marginBottom: "0.5rem" }}>Email draft opened</div>
         <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.68rem", color: "var(--muted)", lineHeight: 1.7 }}>
-          We&apos;ll respond to <span style={{ color: "var(--off-white)" }}>{email}</span> within 48 hours.
+          If your mail app did not open, write to <a href={`mailto:${ENQUIRY_EMAIL}`} style={{ color: "var(--accent)" }}>{ENQUIRY_EMAIL}</a>. Nothing is stored on this site.
         </p>
       </div>
     );
@@ -86,16 +79,10 @@ export function LeadForm({ interest, config, source, accent = "var(--accent)", l
       <button
         type="submit"
         className="btn-primary"
-        style={{ padding: "0.9rem", opacity: status === "loading" ? 0.6 : 1 }}
-        disabled={status === "loading"}
+        style={{ padding: "0.9rem" }}
       >
-        {status === "loading" ? "Sending…" : "Submit Enquiry →"}
+        Email {ENQUIRY_EMAIL}
       </button>
-      {status === "error" && (
-        <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.63rem", color: "#ff6b6b", margin: 0 }}>
-          Failed to send. Email <a href="mailto:hello@roborns.com" style={{ color: "inherit" }}>hello@roborns.com</a> directly.
-        </p>
-      )}
     </form>
   );
 }
