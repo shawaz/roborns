@@ -7,18 +7,25 @@ import { Sun, Moon, X, Menu } from "lucide-react";
 import Image from "next/image";
 import lightLogo from '../public/logo.png';
 import darkLogo from '../public/logo-dark.png';
+import { COPYRIGHT, LEGAL_CIN, LEGAL_OFFICE } from "@/lib/company";
 
 const MAIN_LINKS = [
   { href: "/server", label: "Compute" },
   { href: "/water", label: "Water" },
   { href: "/mineral", label: "Mineral" },
+  { href: "/how-it-works", label: "How it works" },
+  { href: "/demo", label: "Demo" },
 ];
 
 const FOOTER_LINKS = [
-  { href: "/legal", label: "Legal" },
-  { href: "/career", label: "Career" },
+  { href: "/about", label: "About" },
+  { href: "/roadmap", label: "Roadmap" },
+  { href: "/partners", label: "Partners" },
+  { href: "/contact", label: "Contact" },
+  { href: "/careers", label: "Careers" },
   { href: "/news", label: "News" },
   { href: "/help", label: "Help" },
+  { href: "/legal", label: "Legal" },
 ];
 
 export default function Navbar() {
@@ -81,7 +88,7 @@ export default function Navbar() {
           <button onClick={toggleTheme} aria-label="Toggle Theme" className="theme-btn">
             {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <Link href="/infrastructure" className="nav-cta">PROJECT →</Link>
+          <Link href="/contact" className="nav-cta">ENQUIRE</Link>
         </div>
 
         {/* Mobile hamburger — hidden on desktop via CSS */}
@@ -133,9 +140,9 @@ export default function Navbar() {
 
         {/* Franchise — separate section */}
         <div className="mobile-franchise">
-          <span className="mobile-section-label">Project</span>
-          <Link href="/infrastructure" className="mobile-franchise-link" onClick={close}>
-            Request Infrastructure →
+          <span className="mobile-section-label">Colocation</span>
+          <Link href="/contact" className="mobile-franchise-link" onClick={close}>
+            Enquire →
           </Link>
         </div>
 
@@ -148,7 +155,11 @@ export default function Navbar() {
           ))}
         </div>
 
-        <p className="mobile-overlay-copy">© 2026 Roborns. All rights reserved.</p>
+        <p className="mobile-overlay-copy">
+          {COPYRIGHT}
+          <br />CIN {LEGAL_CIN}
+          <br />Registered office: {LEGAL_OFFICE}
+        </p>
       </div>
     </>
   );

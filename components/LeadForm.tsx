@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { ENQUIRY_EMAIL } from "@/lib/company";
 
 interface Props {
   interest: string;
@@ -7,43 +8,38 @@ interface Props {
   source: string;
   accent?: string;
   label?: string;
+  initialOpen?: boolean;
+  interests?: string[];
 }
 
-export function LeadForm({ interest, config, source, accent = "var(--accent)", label }: Props) {
-  const [open, setOpen] = useState(false);
+export function LeadForm({ interest, config, source, accent = "var(--accent)", label, initialOpen = false, interests }: Props) {
+  const [open, setOpen] = useState(initialOpen);
+  const [selectedInterest, setSelectedInterest] = useState(interest);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "success">("idle");
 
-  async function submit(e: React.FormEvent) {
+  function submit(e: React.FormEvent) {
     e.preventDefault();
-    setStatus("loading");
-    try {
-      const res = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message, interest, config, source }),
-      });
-      setStatus(res.ok ? "success" : "error");
-    } catch {
-      setStatus("error");
-    }
+    const body = [`Name: ${name}`, `Email: ${email}`, `Interest: ${selectedInterest}`, config ? `Note: ${config}` : "", source ? `Page: ${source}` : "", "", message].filter(Boolean).join("\n");
+    window.location.href = `mailto:${ENQUIRY_EMAIL}?subject=${encodeURIComponent(selectedInterest)}&body=${encodeURIComponent(body)}`;
+    setStatus("success");
   }
 
   if (status === "success") {
     return (
       <div style={{ background: "rgba(93,202,165,0.06)", border: `1px solid ${accent}`, padding: "1.5rem", textAlign: "center" }}>
         <div style={{ fontSize: "1.4rem", marginBottom: "0.6rem", color: accent }}>✓</div>
-        <div style={{ fontWeight: 700, fontSize: "0.9rem", marginBottom: "0.5rem" }}>Enquiry Received</div>
+        <div style={{ fontWeight: 700, fontSize: "0.9rem", marginBottom: "0.5rem" }}>Email draft opened</div>
         <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.68rem", color: "var(--muted)", lineHeight: 1.7 }}>
-          We&apos;ll respond to <span style={{ color: "var(--off-white)" }}>{email}</span> within 48 hours.
+          If your mail app did not open, write to <a href={`mailto:${ENQUIRY_EMAIL}`} style={{ color: "var(--accent)" }}>{ENQUIRY_EMAIL}</a>. Nothing is stored on this site.
         </p>
       </div>
     );
   }
 
-  if (!open) {
+  if (!initialOpen && !open) {
     return (
       <button
         onClick={() => setOpen(true)}
@@ -59,10 +55,19 @@ export function LeadForm({ interest, config, source, accent = "var(--accent)", l
     <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: "0.8rem" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.25rem" }}>
         <span style={{ fontFamily: "var(--font-mono)", fontSize: "0.58rem", color: accent, letterSpacing: "0.15em", textTransform: "uppercase" }}>
-          Enquiry — {interest}
+          Enquiry — {selectedInterest}
         </span>
-        <button type="button" onClick={() => setOpen(false)} style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: "1rem", lineHeight: 1 }}>✕</button>
+        {!initialOpen && (
+          <button type="button" onClick={() => setOpen(false)} style={{ background: "none", border: "none", color: "var(--muted)", cursor: "pointer", fontSize: "1rem", lineHeight: 1 }}>✕</button>
+        )}
       </div>
+      {interests && interests.length > 0 && (
+        <select className="form-select" aria-label="Interest" value={selectedInterest} onChange={(e) => setSelectedInterest(e.target.value)} required>
+          {interests.map((option) => (
+            <option key={option}>{option}</option>
+          ))}
+        </select>
+      )}
       {config && (
         <div style={{ fontFamily: "var(--font-mono)", fontSize: "0.62rem", color: "var(--muted)", background: "var(--card-border)", padding: "0.6rem 0.8rem", lineHeight: 1.5 }}>
           {config}
@@ -74,16 +79,10 @@ export function LeadForm({ interest, config, source, accent = "var(--accent)", l
       <button
         type="submit"
         className="btn-primary"
-        style={{ padding: "0.9rem", opacity: status === "loading" ? 0.6 : 1 }}
-        disabled={status === "loading"}
+        style={{ padding: "0.9rem" }}
       >
-        {status === "loading" ? "Sending…" : "Submit Enquiry →"}
+        Email {ENQUIRY_EMAIL}
       </button>
-      {status === "error" && (
-        <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.63rem", color: "#ff6b6b", margin: 0 }}>
-          Failed to send. Email roborns@codelude.com directly.
-        </p>
-      )}
     </form>
   );
 }
