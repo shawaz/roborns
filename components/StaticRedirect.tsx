@@ -5,14 +5,20 @@ import { useRouter } from "next/navigation";
 
 export function StaticRedirect({ href, label }: { href: string; label: string }) {
   const router = useRouter();
+
   useEffect(() => {
     router.replace(href);
   }, [href, router]);
+
   return (
-    <div className="page" style={{ minHeight: "40vh", padding: "6rem 2rem" }}>
-      <p className="prose">
-        This page has moved. <a href={href}>{label}</a>
-      </p>
-    </div>
+    <article className="sheet">
+      <header className="page-intro">
+        <p className="kicker">Moved</p>
+        <h1>This page has moved.</h1>
+        <p className="lede">
+          <a href={href}>{label}</a>
+        </p>
+      </header>
+    </article>
   );
 }

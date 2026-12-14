@@ -1,3 +1,4 @@
+import { PageIntro } from "@/components/collage/PageIntro";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
@@ -8,17 +9,12 @@ export const metadata = pageMeta({
 
 export default function PartnersPage() {
   return (
-    <div className="page" style={{ minHeight: "100vh" }}>
-      <section className="contact-hero">
-        <div className="hero-tag">Partners</div>
-        <h1>Partners.</h1>
-        <p className="contact-hero-body">
-          Coming soon. A name appears here only after that organisation has agreed in writing. Nobody is listed yet.
-        </p>
-      </section>
-      <div style={{ padding: "4rem", maxWidth: "720px" }}>
-        <p className="todo-note">TODO: publish partners only when each has agreed in writing to be named.</p>
-      </div>
-    </div>
+    <article className="sheet">
+      <PageIntro
+        kicker="Partners"
+        title={<>Nobody is <em>listed</em> yet.</>}
+        lede="A name appears here only after that organisation has agreed in writing. Nobody is listed yet."
+      />
+    </article>
   );
 }

@@ -15,7 +15,7 @@ export function pageMeta({
   const url = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
   const images = image
     ? [{ url: image, alt: title }]
-    : [{ url: "/logo.png", alt: "Roborns" }];
+    : [{ url: "/art/coast-960.webp", alt: "Paper collage of a coastal campus. Design visualisation, concept stage, nothing built." }];
 
   return {
     title,

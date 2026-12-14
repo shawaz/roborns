@@ -1,3 +1,5 @@
+import { PageIntro } from "@/components/collage/PageIntro";
+import { ENQUIRY_EMAIL } from "@/lib/company";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
@@ -8,25 +10,20 @@ export const metadata = pageMeta({
 
 export default function InvestorsPage() {
   return (
-    <div className="page" style={{ minHeight: "100vh" }}>
-      <section className="contact-hero">
-        <div className="hero-tag">Investors</div>
-        <h1>Under an <em>NDA.</em></h1>
-        <p className="contact-hero-body">
-          Investor materials are available only under a non-disclosure agreement. Email roborns@codelude.com. Nothing on this website is an offer or solicitation of securities. No return, valuation, ticket, or instrument is stated here.
-        </p>
-        <p>
-          <a className="btn-primary" href="mailto:roborns@codelude.com?subject=NDA%20request%20for%20Roborns%20investor%20materials">
-            Email roborns@codelude.com
-          </a>
-        </p>
-      </section>
-      <div className="page-narrow prose">
-        <p>
-          This address is for eligible investors asking for materials. It is not a public subscription and it does not take payment.
-        </p>
-        <p className="todo-note">TODO: the NDA and any eligibility check, before a document is sent. Directors are not listed yet.</p>
-      </div>
-    </div>
+    <article className="sheet">
+      <PageIntro
+        kicker="Investors"
+        title={<>Under an <em>NDA.</em></>}
+        lede={`Investor materials are available only under a non-disclosure agreement. Email ${ENQUIRY_EMAIL}. Nothing on this website is an offer or solicitation of securities. No return, valuation, ticket, or instrument is stated here.`}
+      />
+      <p>
+        <a className="btn" href={`mailto:${ENQUIRY_EMAIL}?subject=NDA%20request%20for%20Roborns%20investor%20materials`}>
+          Email {ENQUIRY_EMAIL}
+        </a>
+      </p>
+      <p className="prose">
+        This address is for eligible investors asking for materials. It is not a public subscription and it does not take payment.
+      </p>
+    </article>
   );
 }

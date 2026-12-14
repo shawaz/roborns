@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { PageIntro } from "@/components/collage/PageIntro";
 import { LegalIdentity, LegalSections, LegalUpdatedLine } from "@/components/LegalDocument";
+import { ENQUIRY_EMAIL } from "@/lib/company";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
@@ -10,36 +12,28 @@ export const metadata = pageMeta({
 
 export default function LegalPage() {
   return (
-    <div className="page" style={{ minHeight: "100vh" }}>
-      <section className="contact-hero">
-        <div className="hero-tag" style={{ color: "var(--accent)", marginBottom: "1rem" }}>Legal</div>
-        <h1>Terms &amp; Policies</h1>
-        <p className="contact-hero-body">
-          Governing documents for all Roborns infrastructure services, data handling, and contractual obligations.
-        </p>
-      </section>
-
-      <div style={{ padding: "4rem", maxWidth: "860px" }}>
-        <LegalUpdatedLine />
-        <LegalIdentity />
-        <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem", color: "var(--muted)", lineHeight: 1.8, marginBottom: "2.5rem" }}>
-          <Link href="/terms" style={{ color: "var(--accent)", textDecoration: "none" }}>Terms of service</Link>
-          {" · "}
-          <Link href="/privacy" style={{ color: "var(--accent)", textDecoration: "none" }}>Privacy policy</Link>
-          {" · "}
-          <a href="#sla" style={{ color: "var(--accent)", textDecoration: "none" }}>Service level agreement</a>
-          {" · "}
-          <a href="#ip" style={{ color: "var(--accent)", textDecoration: "none" }}>Intellectual property</a>
-        </p>
-        <LegalSections />
-        <div style={{ borderTop: "1px solid var(--card-border)", paddingTop: "2rem", marginTop: "2rem" }}>
-          <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.72rem", color: "var(--muted)", lineHeight: 1.8 }}>
-            For legal enquiries, contract disputes, or compliance questions, contact us at{" "}
-            <Link href="mailto:legal@roborns.com" style={{ color: "var(--accent)", textDecoration: "none" }}>legal@roborns.com</Link>{" "}
-            or visit our <Link href="/help" style={{ color: "var(--accent)", textDecoration: "none" }}>help page</Link>.
-          </p>
-        </div>
-      </div>
-    </div>
+    <article className="sheet">
+      <PageIntro
+        kicker="Legal"
+        title={<>Terms and <em>policies.</em></>}
+        lede="Governing documents for Roborns infrastructure services, data handling, and contractual obligations. Publishing them is not a representation that a hall is available."
+      />
+      <LegalUpdatedLine />
+      <LegalIdentity />
+      <p className="note">
+        <Link href="/terms">Terms of service</Link>
+        {" · "}
+        <Link href="/privacy">Privacy policy</Link>
+        {" · "}
+        <a href="#sla">Service level agreement</a>
+        {" · "}
+        <a href="#ip">Intellectual property</a>
+      </p>
+      <LegalSections />
+      <p className="note">
+        For legal enquiries, write to <Link href={`mailto:${ENQUIRY_EMAIL}`}>{ENQUIRY_EMAIL}</Link>
+        {" "}or visit the <Link href="/help">help page</Link>.
+      </p>
+    </article>
   );
 }

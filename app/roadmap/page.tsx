@@ -1,10 +1,11 @@
-import { PhaseRoadmap } from "@/components/PhaseRoadmap";
 import { ClaimBadge } from "@/components/ClaimBadge";
+import { PageIntro } from "@/components/collage/PageIntro";
+import { PhaseRoadmap } from "@/components/PhaseRoadmap";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
   title: "Project Status — Roborns",
-  description: "A planned six-phase roadmap and an empty permit tracker. Nothing is marked complete.",
+  description: "A planned six-phase roadmap. Every phase is marked planned. Nothing is marked complete.",
   path: "/roadmap",
 });
 
@@ -18,30 +19,22 @@ const PERMITS = [
 
 export default function StatusPage() {
   return (
-    <div className="page" style={{ minHeight: "100vh" }}>
-      <section className="contact-hero">
-        <div className="hero-tag">Status</div>
-        <h1>Planned. <em>Not started in public.</em></h1>
-        <p className="contact-hero-body">
-          The roadmap is a sequence Roborns intends to follow. It is not a list of work already done. The permit lines underneath have no dates and no documents.
-        </p>
-      </section>
-      <div className="page-narrow">
-        <h2>Roadmap</h2>
-        <PhaseRoadmap />
-        <h2 style={{ marginTop: "3rem" }}>Permits and land</h2>
-        <div style={{ display: "flex", flexDirection: "column", gap: "1px", background: "var(--card-border)", border: "1px solid var(--card-border)" }}>
-          {PERMITS.map((row) => (
-            <div key={row} style={{ background: "var(--card-bg)", padding: "1.2rem 1.4rem", display: "flex", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap" }}>
-              <div>
-                <div style={{ fontWeight: 600 }}>{row}</div>
-                <p className="todo-note">TODO: status, date, and a document. None recorded.</p>
-              </div>
-              <ClaimBadge tag="Planned" />
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+    <article className="sheet">
+      <PageIntro
+        kicker="Status"
+        title={<>Planned. <em>Not started in public.</em></>}
+        lede="The roadmap is a sequence Roborns intends to follow. It is not a list of work already done. No permit below has a published status, date, or document."
+      />
+      <h2>Roadmap</h2>
+      <PhaseRoadmap />
+      <h2 style={{ marginTop: "2.5rem" }}>Permits and land</h2>
+      <ul className="permit-list">
+        {PERMITS.map((row) => (
+          <li key={row} className="permit">
+            <strong>{row}</strong> <ClaimBadge tag="Planned" />
+          </li>
+        ))}
+      </ul>
+    </article>
   );
 }

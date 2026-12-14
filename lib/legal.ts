@@ -22,8 +22,8 @@ export const LEGAL_SECTIONS: LegalSection[] = [
     paragraphs: [
       "Roborns collects only the information necessary to provide infrastructure services and maintain regulatory compliance. This includes contact details, usage metrics, and billing information.",
       "We do not sell, rent, or share personal data with third parties except as required by law or as necessary to deliver contracted services. All data is stored in accordance with applicable data protection regulations.",
-      "Clients may request access to, correction of, or deletion of their personal data by contacting legal@roborns.com. Roborns handles personal data with the Digital Personal Data Protection Act, 2023 in view. A named data protection officer is still to be appointed.",
-      "This site stores a theme preference in your browser. It does not set advertising cookies.",
+      "Clients may request access to, correction of, or deletion of their personal data by contacting hello@roborns.com. Roborns handles personal data with the Digital Personal Data Protection Act, 2023 in view. A named data protection officer is still to be appointed.",
+      "This site does not set advertising cookies.",
     ],
   },
   {
@@ -48,13 +48,6 @@ export const LEGAL_SECTIONS: LegalSection[] = [
     title: "Governing Law",
     paragraphs: [
       "These terms are governed by the laws of India. Subject to applicable law, the courts at Mangaluru, Karnataka, where the registered office is, have jurisdiction.",
-    ],
-  },
-  {
-    id: "directors",
-    title: "Directors",
-    paragraphs: [
-      "TODO: director names and DINs are not published yet. Do not infer them from the registered office or from any other page.",
     ],
   },
   {

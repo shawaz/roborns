@@ -1,11 +1,11 @@
-import Link from "next/link";
+import { PageIntro } from "@/components/collage/PageIntro";
 import { LeadForm } from "@/components/LeadForm";
-import { CONTACTS } from "@/lib/contacts";
+import { ENQUIRY_EMAIL } from "@/lib/company";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
   title: "Contact — Roborns",
-  description: "Send a message to Roborns about compute, water, minerals, infrastructure projects, careers, or press.",
+  description: "Write to hello@roborns.com about compute, water, minerals, careers, or press.",
   path: "/contact",
 });
 
@@ -14,55 +14,35 @@ const INTERESTS = [
   "Compute colocation",
   "Water pilot",
   "Minerals lab",
-  "Infrastructure project",
   "Careers",
   "Press",
 ];
 
 export default function ContactPage() {
   return (
-    <div className="page active">
-      <section className="contact-hero">
-        <div className="hero-tag">Contact</div>
-        <h1>
-          Send a<br />
-          <em>message.</em>
-        </h1>
-        <p className="contact-hero-body">
-          Compute, water, minerals, a coastal project, careers, or press — write to us here. We respond to qualified enquiries within 48 hours.
-        </p>
-      </section>
-
-      <div className="contact-body">
-        <div>
-          <div className="section-label" style={{ marginBottom: "2rem" }}>
-            Enquiry
-          </div>
+    <article className="sheet">
+      <PageIntro
+        kicker="Contact"
+        title={<>Send a <em>message.</em></>}
+        lede="Compute, water, minerals, careers, or press. The form opens an email to hello@roborns.com. It does not store your message on this site. We respond to qualified enquiries within 48 hours."
+      />
+      <div className="split">
+        <div className="card">
           <LeadForm
             interest="General enquiry"
             interests={INTERESTS}
-            config=""
             source="roborns.com/contact"
-            initialOpen
-            label="Send a message →"
+            label="Enquiry"
           />
         </div>
-        <div className="contact-info">
-          <div className="section-label" style={{ marginBottom: "1.5rem" }}>
-            Direct channels
-          </div>
-          <div className="contact-channels">
-            {CONTACTS.map((channel) => (
-              <div key={channel.email} className="channel-row">
-                <span className="channel-name">{channel.label}</span>
-                <Link className="channel-val" href={`mailto:${channel.email}`}>
-                  {channel.email}
-                </Link>
-              </div>
-            ))}
-          </div>
+        <div className="card">
+          <p className="kicker">Email</p>
+          <p>
+            <a href={`mailto:${ENQUIRY_EMAIL}`}>{ENQUIRY_EMAIL}</a>
+          </p>
+          <p className="note">One address for every enquiry. The registered office is in the footer.</p>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

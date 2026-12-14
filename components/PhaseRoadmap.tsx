@@ -7,12 +7,10 @@ export function PhaseRoadmap() {
       {PHASES.map((phase) => (
         <li key={phase.id} className="phase-item">
           <div className="phase-id">{phase.id}</div>
-          <div>
-            <div className="phase-title">
-              {phase.title} <ClaimBadge tag="Planned" />
-            </div>
-            <p className="phase-detail">{phase.detail}</p>
-          </div>
+          <h3 className="phase-title">
+            {phase.title} <ClaimBadge tag="Planned" />
+          </h3>
+          <p className="note">{phase.detail}</p>
         </li>
       ))}
     </ol>

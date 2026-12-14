@@ -9,7 +9,7 @@ const TAG_CLASS: Record<ClaimTag, string> = {
 
 export function ClaimBadge({ tag }: { tag: ClaimTag }) {
   return (
-    <span className={`claim-badge claim-${TAG_CLASS[tag]}`} data-tag={TAG_CLASS[tag]}>
+    <span className="claim" data-tag={TAG_CLASS[tag]}>
       {tag}
     </span>
   );

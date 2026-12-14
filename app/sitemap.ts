@@ -9,7 +9,6 @@ const PATHS = [
   "/water",
   "/mineral",
   "/how-it-works",
-  "/demo",
   "/roadmap",
   "/about",
   "/careers",

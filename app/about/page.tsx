@@ -1,34 +1,34 @@
 import Link from "next/link";
+import { PageIntro } from "@/components/collage/PageIntro";
 import { LegalIdentity } from "@/components/LegalDocument";
 import { THESIS } from "@/lib/phases";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
   title: "About — Roborns",
-  description: "Roborns is a pre-revenue plan operated by Codelude Software Private Limited. Team names are not published.",
+  description: "Roborns is a pre-revenue plan operated by Codelude Software Private Limited. Nothing is built.",
   path: "/about",
 });
 
 export default function AboutPage() {
   return (
-    <div className="page" style={{ minHeight: "100vh" }}>
-      <section className="contact-hero">
-        <div className="hero-tag">About</div>
-        <h1>A plan, <em>not a plant.</em></h1>
-        <p className="contact-hero-body">{THESIS} The company is pre-revenue. No hall is operating.</p>
-      </section>
-      <div className="page-narrow">
-        <h2>Team</h2>
-        <p className="todo-note" style={{ marginBottom: "2rem" }}>
-          TODO: founders, advisors, photographs, and profiles. No person is named here.
-        </p>
-        <LegalIdentity />
+    <article className="sheet">
+      <PageIntro
+        kicker="About"
+        title={<>A plan, <em>not a plant.</em></>}
+        lede={`${THESIS} The company is pre-revenue. No hall is operating.`}
+      />
+      <div className="prose">
         <p>
-          <Link href="/careers" style={{ color: "var(--accent)" }}>Careers</Link>
-          {" · "}
-          <Link href="/roadmap" style={{ color: "var(--accent)" }}>Roadmap</Link>
+          Seawater would be drawn in and kept in the process. The plan is designed for zero liquid discharge. Nothing is sent back to the sea. That is a design goal.
         </p>
       </div>
-    </div>
+      <LegalIdentity />
+      <p>
+        <Link href="/careers">Careers</Link>
+        {" · "}
+        <Link href="/roadmap">Roadmap</Link>
+      </p>
+    </article>
   );
 }

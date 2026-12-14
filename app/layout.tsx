@@ -1,16 +1,44 @@
 import type { Metadata } from "next";
+import { Fraunces, Nunito } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { LEGAL_CIN, LEGAL_NAME, LEGAL_OFFICE, SITE_URL } from "@/lib/company";
+import { LEGAL_CIN, LEGAL_NAME, SITE_URL } from "@/lib/company";
 
+const display = Fraunces({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+});
+
+const body = Nunito({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "600", "700", "800"],
+  variable: "--font-body",
+});
+
+/**
+ * LAUNCH SWITCH — site-wide noindex while the founder reviews a preview.
+ * Flip both of these before a public launch:
+ * 1. metadata.robots below, to index: true and follow: true
+ * 2. app/robots.ts, to allow "/" and publish the sitemap again
+ * app/deck/page.tsx also sets noindex. Leave that one on: the deck stays unpublished.
+ */
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Roborns — Coastal AI Infrastructure",
+    default: "Roborns — a coastal concept",
     template: "%s",
   },
-  description: "Roborns builds coastal AI data centres that turn server heat into fresh water and recover minerals from the brine.",
+  description:
+    "Roborns is an early-stage concept for a coastal AI data centre. Nothing is built yet.",
+  robots: {
+    index: false,
+    follow: false,
+  },
   openGraph: {
     siteName: "Roborns",
     type: "website",
@@ -26,25 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              (function() {
-                try {
-                  var theme = localStorage.getItem('theme');
-                  if (!theme) {
-                    var mql = window.matchMedia('(prefers-color-scheme: dark)');
-                    theme = mql.matches ? 'dark' : 'light';
-                  }
-                  document.documentElement.setAttribute('data-theme', theme);
-                } catch (e) {}
-              })();
-            `,
-          }}
-        />
-      </head>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body>
         <script
           type="application/ld+json"
@@ -65,12 +75,13 @@ export default function RootLayout({
                 postalCode: "575001",
                 addressCountry: "IN",
               },
-              description: LEGAL_OFFICE,
+              description: "Early-stage concept for a coastal AI data centre. Nothing is built yet.",
             }),
           }}
         />
+        <a className="skip" href="#content">Skip to content</a>
         <Navbar />
-        {children}
+        <main id="content">{children}</main>
         <Footer />
       </body>
     </html>

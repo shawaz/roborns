@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { CONTACTS } from "@/lib/contacts";
+import { PageIntro } from "@/components/collage/PageIntro";
+import { ENQUIRY_EMAIL } from "@/lib/company";
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
   title: "Help — Roborns",
-  description: "What Roborns is planning to offer, where the site is, and how investor materials are requested under an NDA.",
+  description: "What Roborns is planning to offer, and how to write to hello@roborns.com.",
   path: "/help",
 });
 
@@ -15,7 +16,11 @@ const FAQS = [
   },
   {
     q: "What is the commercial plan?",
-    a: "Colocation leads: space, power, and cooling, priced later in rupees per kilowatt per month, on request. You would bring the GPUs. GPU rental is only on request, through a partner, and no partner is named. Water (LT-MED) and a minerals lab come after the compute phases. They are not open for orders.",
+    a: "Colocation leads: space, power, and cooling, priced later in rupees per kilowatt per month, on request. You would bring the GPUs. GPU access is only on request, through a partner, and no partner is named. Water and a minerals lab come after the compute phases. They are not open for orders.",
+  },
+  {
+    q: "Does seawater go back to the sea?",
+    a: "No. Seawater would be drawn in and kept. The plan is designed for zero liquid discharge: brine would be crystallised, starting with salt. That is a design goal. Nothing is built.",
   },
   {
     q: "Is there a price calculator?",
@@ -31,40 +36,37 @@ const FAQS = [
   },
   {
     q: "How do I invest?",
-    a: "Investor materials are available only under an NDA. Email roborns@codelude.com. Nothing on this website is an offer of securities, and no return is stated or implied.",
+    a: `Investor materials are available only under an NDA. Email ${ENQUIRY_EMAIL}. Nothing on this website is an offer of securities, and no return is stated or implied.`,
   },
 ];
 
 export default function HelpPage() {
   return (
-    <div className="page" style={{ minHeight: "100vh" }}>
-      <section className="contact-hero">
-        <div className="hero-tag">Help</div>
-        <h1>The short <em>version.</em></h1>
-        <p className="contact-hero-body">
-          If another page sounds more certain than this one, treat this page as the correction.
-        </p>
-      </section>
-      <div className="help-layout" style={{ padding: "4rem", display: "grid", gridTemplateColumns: "1fr 320px", gap: "4rem", alignItems: "start" }}>
-        <div>
+    <article className="sheet">
+      <PageIntro
+        kicker="Help"
+        title={<>The short <em>version.</em></>}
+        lede="If another page sounds more certain than this one, treat this page as the correction."
+      />
+      <div className="split">
+        <div className="faq-list">
           {FAQS.map((item) => (
-            <article key={item.q} style={{ borderTop: "1px solid var(--card-border)", padding: "1.5rem 0" }}>
-              <h2 style={{ fontSize: "1.6rem" }}>{item.q}</h2>
-              <p className="prose">{item.a}</p>
+            <article key={item.q} className="faq">
+              <h2>{item.q}</h2>
+              <p className="note">{item.a}</p>
             </article>
           ))}
-          <Link href="/contact" className="btn-primary">Contact</Link>
+          <p>
+            <Link href="/contact" className="btn">Contact</Link>
+          </p>
         </div>
-        <aside>
-          <div className="section-label">Email</div>
-          {CONTACTS.map((ch) => (
-            <div key={ch.email} className="channel-row">
-              <span className="channel-name">{ch.label}</span>
-              <Link className="channel-val" href={`mailto:${ch.email}`}>{ch.email}</Link>
-            </div>
-          ))}
+        <aside className="card">
+          <p className="kicker">Email</p>
+          <p>
+            <a href={`mailto:${ENQUIRY_EMAIL}`}>{ENQUIRY_EMAIL}</a>
+          </p>
         </aside>
       </div>
-    </div>
+    </article>
   );
 }

@@ -1,10 +1,10 @@
 import { pageMeta } from "@/lib/metadata";
 
 export const metadata = pageMeta({
-  title: "Mineral Supply — Roborns",
-  description: "A later lab phase for salts from brine. Not a product line, and not priced.",
+  title: "Minerals — Roborns",
+  description: "A later lab phase for salts from brine. The plan is designed for zero liquid discharge. Not a product line, and not priced.",
   path: "/mineral",
-  image: "/images/minerals.webp",
+  image: "/art/brine-960.webp",
 });
 
 export default function MineralLayout({ children }: { children: React.ReactNode }) {
